@@ -15,7 +15,25 @@ datasette install datasette-redirects
 ```
 ## Usage
 
-Usage instructions go here.
+Configure redirects in your `datasette.yaml` configuration file. Redirects are organized by HTTP status code:
+
+```yaml
+plugins:
+  datasette-redirects:
+    301:
+      old-page: https://example.com/new-page
+      another-old-page: /new-location
+    302:
+      temporary-page: /temporary-location
+```
+
+This configuration will:
+
+- Redirect `/old-page` to `https://example.com/new-page` with a 301 (permanent) status
+- Redirect `/another-old-page` to `/new-location` with a 301 status
+- Redirect `/temporary-page` to `/temporary-location` with a 302 (temporary) status
+
+Both `/path` and `/path/` variants are matched automatically - you don't need to configure both.
 
 ## Development
 
