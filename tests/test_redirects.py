@@ -1,4 +1,4 @@
-from datasette.app import Datasette
+from datasette_test import Datasette
 import pytest
 
 
@@ -15,18 +15,16 @@ async def test_plugin_is_installed():
 def datasette_with_redirects():
     return Datasette(
         memory=True,
-        metadata={
-            "plugins": {
-                "datasette-redirects": {
-                    "301": {
-                        "foo": "https://example.com/",
-                        "old-page": "https://example.com/new-page",
-                        "/with-slash": "https://example.com/slashed",
-                    },
-                    "302": {
-                        "temp": "/somewhere-else",
-                    },
-                }
+        plugin_config={
+            "datasette-redirects": {
+                "301": {
+                    "foo": "https://example.com/",
+                    "old-page": "https://example.com/new-page",
+                    "/with-slash": "https://example.com/slashed",
+                },
+                "302": {
+                    "temp": "/somewhere-else",
+                },
             }
         },
     )
